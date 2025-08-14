@@ -126,6 +126,8 @@ services:
         condition: service_healthy
       minio:
         condition: service_started
+      minio-mc:
+        condition: service_completed_successfully
     networks:
       - n8n-network
 
@@ -138,6 +140,74 @@ services:
     environment:
       - TZ=${TZ}
       - API_KEY=${NCA_API_KEY}
+      # Local storage fallback (important!)
+      - LOCAL_STORAGE_PATH=/tmp
+      # Enable and configure S3-compatible storage (MinIO)
+      - ENABLE_CLOUD_STORAGE=true
+      - CLOUD_STORAGE=s3
+      # Primary S3 envs
+#      - S3_ENDPOINT=${S3_ENDPOINT}
+      - S3_ENDPOINT=${S3_ENDPOINT}
+      - S3_ENDPOINT_URL=${S3_ENDPOINT}
+      - S3_REGION=${S3_REGION}
+      - S3_FORCE_PATH_STYLE=${S3_FORCE_PATH_STYLE}
+      - S3_ACCESS_KEY=${S3_ACCESS_KEY}
+      - S3_SECRET_KEY=${S3_SECRET_KEY}
+      - S3_BUCKET_NAME=${MINIO_BUCKET}
+      # AWS-style aliases for compatibility
+      - AWS_ACCESS_KEY_ID=${S3_ACCESS_KEY}
+      - AWS_SECRET_ACCESS_KEY=${S3_SECRET_KEY}
+#      # AWS-style aliases (many apps expect these)
+#      - AWS_ACCESS_KEY_ID=${S3_ACCESS_KEY}
+#      - AWS_SECRET_ACCESS_KEY=${S3_SECRET_KEY}
+#      - AWS_S3_BUCKET=${MINIO_BUCKET}
+#      - AWS_S3_ENDPOINT=${S3_ENDPOINT}
+#      - AWS_REGION=${S3_REGION}
+#      - AWS_S3_FORCE_PATH_STYLE=${S3_FORCE_PATH_STYLE}
+#      # Extra connection hints sometimes used
+#      - S3_HOST=minio
+#      - S3_PORT=9000
+#      - S3_SCHEME=http
+#      # Generic storage aliases (to satisfy alternative configs)
+#      - CLOUD_STORAGE_PROVIDER=s3
+#      - STORAGE_PROVIDER=s3
+#      - STORAGE_ENDPOINT=${S3_ENDPOINT}
+#      - STORAGE_BUCKET=${MINIO_BUCKET}
+#      - STORAGE_REGION=${S3_REGION}
+#      - STORAGE_FORCE_PATH_STYLE=${S3_FORCE_PATH_STYLE}
+#      - STORAGE_ACCESS_KEY=${S3_ACCESS_KEY}
+#      - STORAGE_SECRET_KEY=${S3_SECRET_KEY}
+#      # NCA-prefixed aliases (in case the app expects NCA_* vars)
+#      - NCA_STORAGE_PROVIDER=s3
+#      - NCA_S3_ENDPOINT=${S3_ENDPOINT}
+#      - NCA_S3_BUCKET=${MINIO_BUCKET}
+#      - NCA_S3_REGION=${S3_REGION}
+#      - NCA_S3_FORCE_PATH_STYLE=${S3_FORCE_PATH_STYLE}
+#      - NCA_S3_ACCESS_KEY=${S3_ACCESS_KEY}
+#      - NCA_S3_SECRET_KEY=${S3_SECRET_KEY}
+#      # Very generic CLOUD_* aliases
+#      - CLOUD_STORAGE=s3
+#      - CLOUD_STORAGE_ENABLED=true
+#      - USE_CLOUD_STORAGE=true
+#      - ENABLE_STORAGE=true
+#      - CLOUD_BUCKET=${MINIO_BUCKET}
+#      - CLOUD_ACCESS_KEY=${S3_ACCESS_KEY}
+#      - CLOUD_SECRET_KEY=${S3_SECRET_KEY}
+#      - CLOUD_ENDPOINT=${S3_ENDPOINT}
+#      # Additional S3 compatibility aliases
+#      - S3_URL=${S3_ENDPOINT}
+#      - MINIO_ENDPOINT=${S3_ENDPOINT}
+#      - MINIO_ACCESS_KEY=${S3_ACCESS_KEY}
+#      - MINIO_SECRET_KEY=${S3_SECRET_KEY}
+#      # Very common generic names some apps expect
+#      - STORAGE_TYPE=s3
+#      - STORAGE_URL=${S3_ENDPOINT}
+#      - BUCKET_NAME=${MINIO_BUCKET}
+    depends_on:
+      minio:
+        condition: service_healthy
+      minio-mc:
+        condition: service_completed_successfully
     networks:
       - n8n-network
 
