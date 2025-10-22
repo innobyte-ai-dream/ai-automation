@@ -1,0 +1,41 @@
+{
+  "inputs": [
+    {
+      "file_url": "http://minio:9000/n8n-binaries/cover-ep1.mp4",
+      "options": [
+        { "option": "-stream_loop", "argument": "-1" }
+      ]
+    },
+    {
+      "file_url": "http://minio:9000/n8n-binaries/028dc116-684e-495d-ae8f-3e8897fb4358.mp3"
+    }
+  ],
+  "outputs": [
+    {
+
+      "options": [
+        { "option": "-map", "argument": "0:v:0" },
+        { "option": "-map", "argument": "1:a:0" },
+        { "option": "-c:v", "argument": "libx264" },
+        { "option": "-preset", "argument": "medium" },
+        { "option": "-crf", "argument": "20" },
+        { "option": "-pix_fmt", "argument": "yuv420p" },
+        { "option": "-c:a", "argument": "aac" },
+        { "option": "-b:a", "argument": "192k" },
+        { "option": "-ar", "argument": "44100" },
+        { "option": "-movflags", "argument": "+faststart" },
+        { "option": "-shortest", "argument": "" },
+        { "option": "-f", "argument": "mp4" }
+      ]
+    }
+  ],
+  "metadata": {
+    "duration": true,
+    "filesize": true,
+    "bitrate": true,
+    "encoder": true
+  },
+
+  "id": "playlist-001"
+}
+

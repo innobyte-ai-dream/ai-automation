@@ -1,0 +1,30 @@
+{
+  "inputs": [
+    {
+      "file_url": "https://storage.googleapis.com/sgplabs-general-storage/Horizontal Video.mp4"
+    }
+  ],
+  "filters": [
+    {
+      "filter": "[0:v]trim=start=10:end=15,setpts=PTS-STARTPTS[vout];[0:a]atrim=start=10:end=15,asetpts=PTS-STARTPTS[aout]"
+    }
+  ],
+  "outputs": [
+    {
+      "options": [
+        { "option": "-map", "argument": "[vout]" },
+        { "option": "-map", "argument": "[aout]" },
+        { "option": "-c:v", "argument": "libx264" },
+        { "option": "-c:a", "argument": "aac" }
+      ]
+    }
+  ],
+  "metadata": {
+    "thumbnail": true,
+    "filesize": true,
+    "duration": true,
+    "bitrate": true,
+    "encoder": true
+  },
+  "id": "extract_clip_001"
+}

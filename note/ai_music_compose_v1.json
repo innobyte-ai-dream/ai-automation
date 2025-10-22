@@ -1,0 +1,33 @@
+{
+  "inputs": [
+    {
+      "file_url": "http://minio:9000/n8n-binaries/cover-ep1.mp4"
+    },
+    {
+      "file_url": "http://minio:9000/n8n-binaries/028dc116-684e-495d-ae8f-3e8897fb4358.mp3"
+    }
+  ],
+  "filters": [
+    {
+      "filter": "[0:v]trim=start=10:end=15,setpts=PTS-STARTPTS[vout];[0:a]atrim=start=10:end=15,asetpts=PTS-STARTPTS[aout]"
+    }
+  ],
+  "outputs": [
+    {
+      "options": [
+        { "option": "-map", "argument": "[vout]" },
+        { "option": "-map", "argument": "[aout]" },
+        { "option": "-c:v", "argument": "libx264" },
+        { "option": "-c:a", "argument": "aac" }
+      ]
+    }
+  ],
+  "metadata": {
+    "thumbnail": true,
+    "filesize": true,
+    "duration": true,
+    "bitrate": true,
+    "encoder": true
+  },
+  "id": "extract_clip_002"
+}
